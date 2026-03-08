@@ -301,5 +301,5 @@ body.day .hamburger span {
     footer { text-align:center; padding:28px; color:#3a5a6a; font-size:0.82rem; border-top:1px solid rgba(255,255,255,0.06); margin-top:60px; }
     footer span { color:var(--accent); }
 
-    @media(max-width:600px){ .scene{height:380px} .house-wrap{right:3%} .cable-wrap{width:30%} .nav-links{display:none} }
+   @media(max-width:600px){ .scene{height:380px} .house-wrap{right:3%} .cable-wrap{width:30%; } }
   
