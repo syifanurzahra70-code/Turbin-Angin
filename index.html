@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Turbin Angin — Energi Listrik Terbarukan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;900&family=Baloo+2:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a class="nav-logo" href="#hero">⚡ TurbinAngin</a>
+  
+  <!-- Hamburger Button -->
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#hero" class="active" onclick="closeMenu()">Beranda</a></li>
+    <li><a href="#simulasi" onclick="closeMenu()">Simulasi</a></li>
+    <li><a href="#statistik" onclick="closeMenu()">Statistik</a></li>
+    <li><a href="#cara-kerja" onclick="closeMenu()">Cara Kerja</a></li>
+    <li><a href="#kuis" onclick="closeMenu()">Kuis</a></li>
+    <li class="nav-day">
+      <button class="btn-daynight" id="btnDay" onclick="toggleDay()">☀️ Siang</button>
+    </li>
+  </ul>
+
+  <button class="btn-daynight desktop-only" id="btnDayDesktop" onclick="toggleDay()">☀️ Siang</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero" data-aos="fade-down">
+  <header>
+    <h1>⚡ Turbin Angin & Energi Listrik</h1>
+    <p>Simulasi Interaktif Pembangkit Listrik Tenaga Angin</p>
+  </header>
+</section>
+
+<!-- SIMULASI -->
+<section id="simulasi"  data-aos="fade-down-right">
+  <div style="max-width:900px;margin:20px auto;padding:0 20px;">
+    <div class="scene" id="scene">
+      <div class="sky" id="sky">
+        <div class="sun"></div>
+        <div class="stars" id="stars"></div>
+       
+      </div>
+      <div class="ground"></div>
+      <div class="cable-wrap" id="cableWrap">
+        <svg class="cable-svg" viewBox="0 0 200 40" preserveAspectRatio="none">
+          <path class="cable-line" d="M0 20 Q100 5 200 20"/>
+        </svg>
+      </div>
+      <div class="turbine-wrap" id="turbineWrap">
+        <div class="turbine-glow"></div>
+        <div class="bolt bolt-1">⚡</div>
+        <div class="bolt bolt-2">⚡</div>
+        <div class="bolt bolt-3">⚡</div>
+        <svg class="turbine-svg" width="120" height="260" viewBox="0 0 120 260">
+          <defs>
+            <filter id="turbineGlow">
+              <feGaussianBlur stdDeviation="3" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <polygon points="54,70 66,70 62,250 58,250" fill="#c8d8e8"/>
+          <ellipse cx="60" cy="250" rx="18" ry="6" fill="#b0c0d0"/>
+          <rect x="40" y="60" width="40" height="22" rx="8" fill="#dce9f5"/>
+          <g id="blades" transform="translate(60,70) rotate(0)">
+            <path d="M0,0 C-4,-10 -2,-55 0,-65 C2,-55 4,-10 0,0" fill="#dce9f5" stroke="#bcd0e8" stroke-width="1"/>
+            <path d="M0,0 C-4,-10 -2,-55 0,-65 C2,-55 4,-10 0,0" fill="#dce9f5" stroke="#bcd0e8" stroke-width="1" transform="rotate(120)"/>
+            <path d="M0,0 C-4,-10 -2,-55 0,-65 C2,-55 4,-10 0,0" fill="#dce9f5" stroke="#bcd0e8" stroke-width="1" transform="rotate(240)"/>
+            <circle cx="0" cy="0" r="8" fill="#a8bccf" stroke="#7090a8" stroke-width="1.5"/>
+            <circle cx="0" cy="0" r="4" fill="#5a7a90"/>
+          </g>
+        </svg>
+      </div>
+      <div class="house-wrap" id="houseWrap">
+        <div class="house-glow"></div>
+        <div class="smoke"><div class="puff"></div><div class="puff"></div><div class="puff"></div></div>
+        <svg class="house-svg" width="130" height="170" viewBox="0 0 130 170">
+          <defs>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="4" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <rect x="90" y="35" width="14" height="28" fill="#8a6a5a"/>
+          <polygon points="5,80 65,20 125,80" fill="#8a3a2a"/>
+          <polygon points="8,80 65,24 122,80" fill="#b04030"/>
+          <rect x="12" y="78" width="106" height="82" fill="#e8d5b0"/>
+          <rect x="48" y="120" width="30" height="40" rx="4" fill="#8a6a4a"/>
+          <rect class="door-light" x="51" y="123" width="24" height="34" rx="3"/>
+          <circle cx="72" cy="142" r="3" fill="#c09050"/>
+          <rect x="18" y="90" width="32" height="28" rx="4" fill="#8a9ab0"/>
+          <rect class="window-light" x="20" y="92" width="28" height="24" rx="3"/>
+          <line x1="34" y1="92" x2="34" y2="116" stroke="#6a7a90" stroke-width="1.5"/>
+          <line x1="20" y1="104" x2="48" y2="104" stroke="#6a7a90" stroke-width="1.5"/>
+          <rect x="78" y="90" width="32" height="28" rx="4" fill="#8a9ab0"/>
+          <rect class="window-light" x="80" y="92" width="28" height="24" rx="3"/>
+          <line x1="94" y1="92" x2="94" y2="116" stroke="#6a7a90" stroke-width="1.5"/>
+          <line x1="80" y1="104" x2="108" y2="104" stroke="#6a7a90" stroke-width="1.5"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="switch-section">
+    <div class="switch-label">🌬️ Nyalakan Turbin Angin</div>
+    <div class="toggle-wrap">
+      <span class="status-text" id="statusOff">OFF</span>
+      <label class="switch">
+        <input type="checkbox" id="toggleSwitch" onchange="toggleTurbine(this.checked)"/>
+        <span class="slider"></span>
+      </label>
+      <span class="status-text on" id="statusOn" style="opacity:0.2">ON</span>
+    </div>
+  </div>
+</section>
+
+<!-- STATISTIK -->
+<section id="statistik" data-aos="zoom-in-down">
+  <div class="stat-section">
+    <h2>📊 Statistik Energi Angin</h2>
+    <p class="subtitle">Fakta dan angka tentang energi angin di Indonesia &amp; dunia</p>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-icon">💨</span>
+        <span class="stat-val" data-target="60000" id="stat1">0</span>
+        <span class="stat-label">MW Potensi</span>
+        <span class="stat-desc">Potensi energi angin Indonesia</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">🏭</span>
+        <span class="stat-val" data-target="2000" id="stat2">0</span>
+        <span class="stat-label">MW / Turbin</span>
+        <span class="stat-desc">Kapasitas 1 turbin besar modern</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">🏠</span>
+        <span class="stat-val" data-target="400" id="stat3">0</span>
+        <span class="stat-label">Rumah Tangga</span>
+        <span class="stat-desc">Dipasok 1 turbin per tahun</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">🌍</span>
+        <span class="stat-val" data-target="2100" id="stat4">0</span>
+        <span class="stat-label">GW Dunia</span>
+        <span class="stat-desc">Total kapasitas angin global 2023</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CARA KERJA -->
+<section id="cara-kerja">
+  <div class="how-section">
+    <h2>🔧 Cara Kerja Turbin Angin</h2>
+    <p class="subtitle">Bagaimana angin diubah menjadi energi listrik yang bisa digunakan?</p>
+    <div class="steps">
+      <div data-aos="flip-left" class="step-card"><span class="step-icon">💨</span><span class="step-num">1</span><h3>Angin Berhembus</h3><p>Angin bergerak menghantam bilah-bilah (blade) rotor pada turbin angin. Semakin kencang angin, semakin cepat bilah berputar.</p></div>
+      <div data-aos="flip-left" class="step-card"><span class="step-icon">🔄</span><span class="step-num">2</span><h3>Rotor Berputar</h3><p>Bilah rotor yang berbentuk aerodinamis menangkap energi kinetik angin dan mengubahnya menjadi energi gerak (rotasi).</p></div>
+      <div data-aos="flip-left" class="step-card"><span class="step-icon">⚙️</span><span class="step-num">3</span><h3>Generator Bekerja</h3><p>Putaran rotor diteruskan melalui gearbox ke generator di dalam nacelle. Generator mengubah energi mekanik menjadi energi listrik.</p></div>
+      <div data-aos="flip-left" class="step-card"><span class="step-icon">🔌</span><span class="step-num">4</span><h3>Transmisi Listrik</h3><p>Listrik yang dihasilkan disalurkan melalui kabel transmisi. Tegangan dinaikkan oleh transformator agar efisien dikirim jauh.</p></div>
+      <div data-aos="flip-left" class="step-card"><span class="step-icon">🏠</span><span class="step-num">5</span><h3>Listrik di Rumah</h3><p>Tegangan diturunkan kembali di gardu distribusi sehingga aman digunakan oleh rumah tangga untuk lampu, TV, dan peralatan lainnya.</p></div>
+      <div data-aos="flip-left" class="step-card"><span class="step-icon">♻️</span><span class="step-num">6</span><h3>Energi Terbarukan</h3><p>Turbin angin tidak menghasilkan emisi gas karbon. Selama angin ada, energi terus dihasilkan tanpa bahan bakar fosil.</p></div>
+    </div>
+    <div class="fact-box" data-aos="fade-up-right">
+      <div class="fact-icon">🌍</div>
+      <div>
+        <h4>Tahukah Kamu?</h4>
+        <p>Satu turbin angin berkapasitas 2 MW dapat menghasilkan cukup listrik untuk memasok kebutuhan sekitar <strong>400 rumah tangga</strong> dalam setahun. Indonesia memiliki potensi energi angin lebih dari <strong>60.000 MW</strong> yang belum sepenuhnya dimanfaatkan!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KUIS -->
+<section id="kuis"data-aos="zoom-in-up">
+  <div class="quiz-section">
+    <h2>🧠 Uji Pemahamanmu!</h2>
+    <p class="subtitle">Jawab 5 pertanyaan tentang turbin angin dan energi terbarukan</p>
+    <div class="quiz-card" id="quizCard">
+      <div class="quiz-progress" id="quizProgress">Soal 1 / 5</div>
+      <div class="quiz-question" id="quizQuestion"></div>
+      <div class="quiz-options" id="quizOptions"></div>
+      <div class="quiz-feedback" id="quizFeedback"></div>
+      <div class="quiz-nav">
+        <span style="font-size:0.85rem;color:#7ab8cc;" id="quizScoreLive">Skor: 0</span>
+        <button class="btn-quiz" id="btnNext" onclick="nextQuestion()" disabled>Selanjutnya →</button>
+      </div>
+    </div>
+    <div class="quiz-score" id="quizScore">
+      <div class="score-num" id="scoreFinal">0/5</div>
+      <div class="score-msg" id="scoreMsg"></div>
+      <br>
+      <button class="btn-restart" onclick="restartQuiz()">🔄 Ulangi Kuis</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer data-aos="fade-down">
+  Dibuat Oleh Syifa Nurzahra &nbsp;|&nbsp; <span>Energi Terbarukan — Turbin Angin</span> &nbsp;|&nbsp; 2026
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script src="script.js"></script>
+<script>
+  AOS.init({
+    duration: 800,      
+    delay: 100,         
+    once: true,         
+    offset: 80,         
+    easing: 'ease-in-out' 
+  });
+</script>
+</body>
+</html>
